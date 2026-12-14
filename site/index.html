@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Budget</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Compiled Tailwind CSS (built at deploy time, see package.json) -->
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Custom subtle range slider styling for smooth cross-device interaction */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #dc2626;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      margin-top: -6px;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #b91c1c;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #dc2626;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    }
+    /* Hide spin buttons on number inputs for cleaner look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white">
+  <!-- Top Automotive Header -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Monthly Budget
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          Test your real monthly cash flow, fuel &amp; insurance load before locking in your deal.
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- LEFT COLUMN: Inputs (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Section 1: Income & Monthly Living Expenses -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">
+                1. Monthly Income &amp; Living Expenses
+              </h2>
+              <p class="text-xs text-slate-500">
+                Adjust sliders or type exact numbers to match your monthly budget.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl">
+              <span class="text-xs font-medium text-slate-500">Total Living Bills:</span>
+              <span id="summary-living-total" class="text-sm font-bold text-slate-900">$2,850</span>
+            </div>
+          </div>
+
+          <!-- Monthly Take-Home Pay Highlight Box -->
+          <div class="mt-4 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <label for="income-num" class="text-sm font-bold text-emerald-950">
+                Monthly Take-Home Pay (After Taxes)
+              </label>
+              <div class="relative w-32 sm:w-36">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-700 font-semibold text-sm">$</span>
+                <input
+                  type="number"
+                  id="income-num"
+                  min="1500"
+                  max="25000"
+                  step="50"
+                  value="5000"
+                  class="w-full pl-7 pr-3 py-2 rounded-xl bg-white border border-emerald-300 text-right font-bold text-emerald-950 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+            <input
+              type="range"
+              id="income-range"
+              min="2000"
+              max="15000"
+              step="100"
+              value="5000"
+              class="w-full"
+            />
+          </div>
+
+          <!-- Living Expense Items Grid -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Rent / Mortgage -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="rent-num" class="text-xs font-semibold text-slate-700">Rent / Mortgage</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="rent-num" min="0" max="8000" step="25" value="1600"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="rent-range" min="0" max="4500" step="50" value="1600" class="w-full" />
+            </div>
+
+            <!-- Utilities, Phone & Internet -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="utilities-num" class="text-xs font-semibold text-slate-700">Utilities, Phone &amp; Internet</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="utilities-num" min="0" max="2000" step="10" value="250"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="utilities-range" min="0" max="1000" step="10" value="250" class="w-full" />
+            </div>
+
+            <!-- Groceries & Dining -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="food-num" class="text-xs font-semibold text-slate-700">Groceries &amp; Dining</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="food-num" min="0" max="3000" step="25" value="500"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="food-range" min="0" max="1500" step="25" value="500" class="w-full" />
+            </div>
+
+            <!-- Subscriptions, Gym & Personal -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="personal-num" class="text-xs font-semibold text-slate-700">Subscriptions, Gym &amp; Personal</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="personal-num" min="0" max="2000" step="10" value="200"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="personal-range" min="0" max="1000" step="10" value="200" class="w-full" />
+            </div>
+
+            <!-- Other Debt / Credit Cards / Savings Goal -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="debt-num" class="text-xs font-semibold text-slate-700">Other Debt / Savings Goal</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="debt-num" min="0" max="4000" step="25" value="300"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="debt-range" min="0" max="2000" step="25" value="300" class="w-full" />
+            </div>
+
+            <!-- Pet / Dog Expenses -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="pets-num" class="text-xs font-semibold text-slate-700">Pet / Dog Expenses</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="pets-num" min="0" max="1500" step="10" value="150"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="pets-range" min="0" max="800" step="10" value="150" class="w-full" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Car Purchase, Loan & Running Costs -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">
+                2. Car Purchase, Loan &amp; Daily Driving Costs
+              </h2>
+              <p class="text-xs text-slate-500">
+                Includes Georgia OTD price, insurance, fuel at your weekly mileage, and tire/oil reserve.
+              </p>
+            </div>
+          </div>
+          
+          <!-- VIN Lookup -->
+           <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <label for = "----" class="text-xs font-semibold text-slate-700">Look up a car by VIN</label>
+              <div class="flex gap-2 mt-2">
+                  <input type="text" id="vin-input" maxlength="17" placeholder="17-character VIN"
+                    class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  <button type="button" id="vin-button"
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">
+                    Look up
+                  </button>
+              </div>
+              <p id="vin-result" class="mt-2 text-xs text-slate-600"></p>
+          </div>
+
+          <!-- Purchase & Loan Terms -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Out-the-Door Price -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="otd-num" class="text-xs font-semibold text-slate-700">Out-the-Door (OTD) Price</label>
+                <div class="relative w-32">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="otd-num" min="10000" max="90000" step="100" value="38800"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="otd-range" min="20000" max="55000" step="100" value="38800" class="w-full" />
+            </div>
+
+            <!-- Down Payment -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="down-num" class="text-xs font-semibold text-slate-700">Down Payment</label>
+                <div class="relative w-32">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="down-num" min="0" max="40000" step="100" value="2500"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="down-range" min="0" max="15000" step="250" value="2500" class="w-full" />
+            </div>
+
+            <!-- Loan Term Selector -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <label class="block text-xs font-semibold text-slate-700 mb-2">Loan Term</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  id="term-60"
+                  onclick="setLoanTerm(60)"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                >
+                  60 Months (5 Yrs)
+                </button>
+                <button
+                  type="button"
+                  id="term-72"
+                  onclick="setLoanTerm(72)"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900 shadow-sm"
+                >
+                  72 Months (6 Yrs)
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">
+                Amount Financed: <strong id="amount-financed-text" class="text-slate-800">$36,300</strong>
+              </p>
+            </div>
+
+            <!-- Interest Rate APR % -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="apr-num" class="text-xs font-semibold text-slate-700">Interest Rate (APR %)</label>
+                <div class="relative w-28">
+                  <input type="number" id="apr-num" min="0" max="25" step="0.01" value="6.29"
+                    class="w-full pl-2.5 pr-6 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">%</span>
+                </div>
+              </div>
+              <input type="range" id="apr-range" min="2.0" max="15.0" step="0.05" value="6.29" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Insurance, Gas & Maintenance -->
+          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Monthly Auto Insurance -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="insurance-num" class="text-xs font-semibold text-slate-700">Monthly Auto Insurance</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="insurance-num" min="50" max="1000" step="5" value="250"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <input type="range" id="insurance-range" min="80" max="500" step="5" value="250" class="w-full" />
+            </div>
+
+            <!-- Weekly Miles Driven -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="miles-num" class="text-xs font-semibold text-slate-700">Weekly Miles Driven</label>
+                <div class="relative w-28">
+                  <input type="number" id="miles-num" min="50" max="600" step="5" value="175"
+                    class="w-full pl-2.5 pr-8 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] font-semibold">mi</span>
+                </div>
+              </div>
+              <input type="range" id="miles-range" min="100" max="250" step="5" value="175" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <span>100 mi/wk</span>
+                <span id="annual-miles-label" class="font-medium text-slate-600">~9,100 mi/yr</span>
+                <span>250 mi/wk</span>
+              </div>
+            </div>
+
+            <!-- Gas Price per Gallon with Quick Toggle -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="gas-num" class="text-xs font-semibold text-slate-700">Gas Price / Gallon</label>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="gas-num" min="1.50" max="8.00" step="0.05" value="3.65"
+                    class="w-full pl-6 pr-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+              </div>
+              <div class="flex gap-1.5 mt-2">
+                <button
+                  type="button"
+                  onclick="setGasPrice(3.35)"
+                  class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  Warehouse ($3.35)
+                </button>
+                <button
+                  type="button"
+                  onclick="setGasPrice(3.95)"
+                  class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  Retail ($3.95)
+                </button>
+              </div>
+            </div>
+
+            <!-- Vehicle MPG & Monthly Maintenance Reserve -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <label for="mpg-num" class="block text-xs font-semibold text-slate-700 mb-2">Avg. MPG</label>
+                <div class="relative">
+                  <input type="number" id="mpg-num" min="8" max="50" step="0.5" value="17.5"
+                    class="w-full pl-2.5 pr-9 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] font-semibold">MPG</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <label for="maint-num" class="block text-xs font-semibold text-slate-700 mb-2">Maint. Reserve</label>
+                <div class="relative">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">$</span>
+                  <input type="number" id="maint-num" min="0" max="500" step="5" value="85"
+                    class="w-full pl-6 pr-2 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-bold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-red-500" />
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1.5">Tires, oil &amp; brakes</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Real-Time Dashboard & Comparisons (5 cols on lg) -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
+        
+        <!-- Affordability Verdict Banner -->
+        <div id="verdict-card" class="rounded-2xl p-5 sm:p-6 shadow-md border transition-colors bg-amber-50 border-amber-300 text-amber-950">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="verdict-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-amber-200 text-amber-950">
+                Tight Stretch
+              </span>
+              <h2 id="verdict-title" class="text-lg sm:text-xl font-extrabold mt-2 leading-snug">
+                Manageable, but leaves a thinner monthly cushion
+              </h2>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider opacity-75">Car Share</span>
+              <span id="car-income-pct" class="text-xl sm:text-2xl font-black">22.1%</span>
+              <span class="block text-[10px] opacity-75">of take-home</span>
+            </div>
+          </div>
+          <p id="verdict-desc" class="text-xs sm:text-sm mt-2.5 leading-relaxed opacity-90">
+            Your total all-in car cost takes ~22% of take-home pay. Keep an emergency cushion for tires, brakes, and other wear items.
+          </p>
+        </div>
+
+        <!-- Primary Numbers Summary Card -->
+        <section class="bg-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6 border border-slate-800">
+          <div class="grid grid-cols-2 gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-medium text-slate-400">All-In Monthly Car Cost</span>
+              <div id="total-car-monthly" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                $1,106
+              </div>
+              <span class="text-[11px] text-slate-400">Loan + Ins. + Gas + Maint.</span>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-medium text-slate-400">Leftover Monthly Cash</span>
+              <div id="leftover-cash" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">
+                $1,044
+              </div>
+              <span class="text-[11px] text-slate-400">After living bills &amp; car</span>
+            </div>
+          </div>
+
+          <!-- Itemized Car Cost Breakdown -->
+          <div class="mt-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                Monthly Loan Payment (<span id="term-label-inline">72 mo</span>)
+              </span>
+              <span id="breakdown-loan" class="font-bold text-white">$607</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                Auto Insurance
+              </span>
+              <span id="breakdown-insurance" class="font-bold text-white">$250</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                Estimated Monthly Gas (<span id="monthly-miles-inline">758 mi</span>)
+              </span>
+              <span id="breakdown-gas" class="font-bold text-white">$158</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+                Maintenance &amp; Tire Reserve
+              </span>
+              <span id="breakdown-maint" class="font-bold text-white">$85</span>
+            </div>
+          </div>
+
+          <!-- Visual Income Allocation Bar -->
+          <div class="mt-6 pt-5 border-t border-slate-800">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-slate-300">Monthly Take-Home Allocation</span>
+              <span id="income-display-bar" class="text-slate-400">$5,000 / mo</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-slate-800 overflow-hidden flex">
+              <div id="bar-living" class="bg-slate-500 h-full transition-all duration-200" style="width: 57%" title="Living Expenses"></div>
+              <div id="bar-loan" class="bg-red-500 h-full transition-all duration-200" style="width: 12%" title="Car Loan"></div>
+              <div id="bar-operating" class="bg-amber-400 h-full transition-all duration-200" style="width: 10%" title="Insurance, Gas & Maintenance"></div>
+              <div id="bar-buffer" class="bg-emerald-400 h-full transition-all duration-200" style="width: 21%" title="Remaining Cash Buffer"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-3 text-[11px] text-slate-300">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-500"></span>Living Bills</span>
+                <span id="pct-living" class="font-semibold">57%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span>Car Loan</span>
+                <span id="pct-loan" class="font-semibold">12%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Ins/Gas/Maint</span>
+                <span id="pct-operating" class="font-semibold">10%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Leftover Buffer</span>
+                <span id="pct-buffer" class="font-semibold text-emerald-400">21%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Side-by-Side 60-Month vs. 72-Month Loan & 10-Year Comparison -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            60-Month vs. 72-Month Loan &amp; 10-Year Horizon
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Total 10-year cost includes down payment, full loan payoff, and 120 months of insurance, fuel &amp; maintenance.
+          </p>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 text-[11px] uppercase tracking-wider">
+                  <th class="py-2 pr-2 font-semibold">Metric</th>
+                  <th class="py-2 px-2 font-semibold text-right">60 Months</th>
+                  <th class="py-2 pl-2 font-semibold text-right">72 Months</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2.5 pr-2 font-medium text-slate-700">Monthly Loan Payment</td>
+                  <td id="cmp-loan-60" class="py-2.5 px-2 text-right font-bold text-slate-900">$707</td>
+                  <td id="cmp-loan-72" class="py-2.5 pl-2 text-right font-bold text-slate-900">$607</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-medium text-slate-700">All-In Monthly Car Cost</td>
+                  <td id="cmp-allin-60" class="py-2.5 px-2 text-right font-semibold text-slate-800">$1,200</td>
+                  <td id="cmp-allin-72" class="py-2.5 pl-2 text-right font-semibold text-slate-800">$1,100</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-medium text-slate-700">Leftover Monthly Cash</td>
+                  <td id="cmp-left-60" class="py-2.5 px-2 text-right font-bold text-emerald-700">$950</td>
+                  <td id="cmp-left-72" class="py-2.5 pl-2 text-right font-bold text-emerald-700">$1,050</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-medium text-slate-700">Total Interest Paid</td>
+                  <td id="cmp-int-60" class="py-2.5 px-2 text-right font-semibold text-slate-700">$6,098</td>
+                  <td id="cmp-int-72" class="py-2.5 pl-2 text-right font-semibold text-amber-700">$7,378</td>
+                </tr>
+                <tr class="bg-slate-50/80">
+                  <td class="py-2.5 pr-2 font-bold text-slate-900">10-Year Total Cost (2026–2036)</td>
+                  <td id="cmp-10yr-60" class="py-2.5 px-2 text-right font-extrabold text-slate-900">$104,048</td>
+                  <td id="cmp-10yr-72" class="py-2.5 pl-2 text-right font-extrabold text-slate-900">$105,328</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="interest-diff-note" class="text-[11px] text-slate-500 mt-3">
+            Choosing 72 months frees up <strong>$100/mo</strong> in cash flow while the loan is active, at a cost of <strong>$1,280</strong> more in total interest over the life of the loan.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // State object holding all user budget & vehicle parameters
+    const state = {
+      income: 5000,
+      rent: 1600,
+      utilities: 250,
+      food: 500,
+      personal: 200,
+      debt: 300,
+      pets: 150,
+      otd: 38800,
+      down: 2500,
+      term: 72,
+      apr: 6.29,
+      insurance: 250,
+      miles: 175,
+      gas: 3.65,
+      mpg: 17.5,
+      maint: 85,
+    };
+
+    // Currency formatter helper (whole dollars)
+    const fmtCurrency = (val) => {
+      const sign = val < 0 ? '-' : '';
+      return sign + '$' + Math.round(Math.abs(val)).toLocaleString('en-US');
+    };
+
+    // Standard amortization monthly payment calculation
+    function calculateMonthlyLoan(principal, annualRatePct, months) {
+      if (principal <= 0) return 0;
+      if (annualRatePct <= 0) return principal / months;
+      const r = annualRatePct / 100 / 12;
+      const factor = Math.pow(1 + r, months);
+      return (principal * (r * factor)) / (factor - 1);
+    }
+
+    // Sync slider and numeric input pairs bidirectionally
+    function bindInputPair(key, numId, rangeId) {
+      const numEl = document.getElementById(numId);
+      const rangeEl = rangeId ? document.getElementById(rangeId) : null;
+
+      if (numEl) {
+        numEl.addEventListener('input', (e) => {
+          const parsed = parseFloat(e.target.value);
+          state[key] = isNaN(parsed) ? 0 : Math.max(0, parsed);
+          if (rangeEl) rangeEl.value = state[key];
+          recalculate();
+        });
+      }
+
+      if (rangeEl) {
+        rangeEl.addEventListener('input', (e) => {
+          const parsed = parseFloat(e.target.value);
+          state[key] = isNaN(parsed) ? 0 : parsed;
+          if (numEl) numEl.value = state[key];
+          recalculate();
+        });
+      }
+    }
+
+    // Set loan term (60 or 72 months)
+    function setLoanTerm(months) {
+      state.term = months;
+      const btn60 = document.getElementById('term-60');
+      const btn72 = document.getElementById('term-72');
+
+      if (months === 60) {
+        btn60.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900 shadow-sm';
+        btn72.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      } else {
+        btn72.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900 shadow-sm';
+        btn60.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      }
+      recalculate();
+    }
+
+    // Quick toggle for warehouse vs retail gas price
+    function setGasPrice(price) {
+      state.gas = price;
+      document.getElementById('gas-num').value = price.toFixed(2);
+      recalculate();
+    }
+
+    // Core calculation & UI refresh
+    function recalculate() {
+      // 1. Living Expenses
+      const totalLiving =
+        state.rent +
+        state.utilities +
+        state.food +
+        state.personal +
+        state.debt +
+        state.pets;
+
+      document.getElementById('summary-living-total').textContent = fmtCurrency(totalLiving);
+
+      // 2. Loan & Operating Costs
+      const principal = Math.max(0, state.otd - state.down);
+      document.getElementById('amount-financed-text').textContent = fmtCurrency(principal);
+
+      const monthlyMiles = (state.miles * 52) / 12;
+      const annualMiles = state.miles * 52;
+      document.getElementById('annual-miles-label').textContent =
+        '~' + Math.round(annualMiles).toLocaleString('en-US') + ' mi/yr';
+      document.getElementById('monthly-miles-inline').textContent =
+        Math.round(monthlyMiles).toLocaleString('en-US') + ' mi';
+
+      const safeMpg = Math.max(1, state.mpg);
+      const monthlyGas = (monthlyMiles / safeMpg) * state.gas;
+      const monthlyOperating = state.insurance + monthlyGas + state.maint;
+
+      const loan60 = calculateMonthlyLoan(principal, state.apr, 60);
+      const loan72 = calculateMonthlyLoan(principal, state.apr, 72);
+      const activeLoan = state.term === 60 ? loan60 : loan72;
+
+      const totalCarMonthly = activeLoan + monthlyOperating;
+      const leftoverCash = state.income - totalLiving - totalCarMonthly;
+
+      // Update main dashboard figures
+      document.getElementById('total-car-monthly').textContent = fmtCurrency(totalCarMonthly);
+      const leftoverEl = document.getElementById('leftover-cash');
+      leftoverEl.textContent = fmtCurrency(leftoverCash);
+      leftoverEl.className =
+        leftoverCash >= 750
+          ? 'text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1'
+          : leftoverCash >= 250
+          ? 'text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1'
+          : 'text-2xl sm:text-3xl font-extrabold text-red-400 mt-1';
+
+      document.getElementById('term-label-inline').textContent = state.term + ' mo';
+      document.getElementById('breakdown-loan').textContent = fmtCurrency(activeLoan);
+      document.getElementById('breakdown-insurance').textContent = fmtCurrency(state.insurance);
+      document.getElementById('breakdown-gas').textContent = fmtCurrency(monthlyGas);
+      document.getElementById('breakdown-maint').textContent = fmtCurrency(state.maint);
+
+      // 3. Income Allocation Bar
+      const safeIncome = Math.max(1, state.income);
+      const carIncomePct = (totalCarMonthly / safeIncome) * 100;
+      document.getElementById('car-income-pct').textContent = carIncomePct.toFixed(1) + '%';
+      document.getElementById('income-display-bar').textContent = fmtCurrency(state.income) + ' / mo';
+
+      const pctLiving = Math.min(100, Math.max(0, (totalLiving / safeIncome) * 100));
+      const pctLoan = Math.min(100 - pctLiving, Math.max(0, (activeLoan / safeIncome) * 100));
+      const pctOperating = Math.min(
+        100 - pctLiving - pctLoan,
+        Math.max(0, (monthlyOperating / safeIncome) * 100)
+      );
+      const pctBuffer = Math.max(0, 100 - pctLiving - pctLoan - pctOperating);
+
+      document.getElementById('bar-living').style.width = pctLiving.toFixed(1) + '%';
+      document.getElementById('bar-loan').style.width = pctLoan.toFixed(1) + '%';
+      document.getElementById('bar-operating').style.width = pctOperating.toFixed(1) + '%';
+      document.getElementById('bar-buffer').style.width = pctBuffer.toFixed(1) + '%';
+
+      document.getElementById('pct-living').textContent = Math.round((totalLiving / safeIncome) * 100) + '%';
+      document.getElementById('pct-loan').textContent = Math.round((activeLoan / safeIncome) * 100) + '%';
+      document.getElementById('pct-operating').textContent = Math.round((monthlyOperating / safeIncome) * 100) + '%';
+      const bufferTextPct = Math.round((leftoverCash / safeIncome) * 100);
+      const pctBufferEl = document.getElementById('pct-buffer');
+      pctBufferEl.textContent = bufferTextPct + '%';
+      pctBufferEl.className =
+        bufferTextPct >= 15
+          ? 'font-semibold text-emerald-400'
+          : bufferTextPct >= 5
+          ? 'font-semibold text-amber-400'
+          : 'font-semibold text-red-400';
+
+      // 4. Affordability Verdict Banner
+      const verdictCard = document.getElementById('verdict-card');
+      const verdictBadge = document.getElementById('verdict-badge');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictDesc = document.getElementById('verdict-desc');
+
+      if (leftoverCash < 250 || carIncomePct > 28) {
+        verdictCard.className =
+          'rounded-2xl p-5 sm:p-6 shadow-md border transition-colors bg-red-50 border-red-300 text-red-950';
+        verdictBadge.className =
+          'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-red-200 text-red-950';
+        verdictBadge.textContent = 'Overextended';
+        verdictTitle.textContent = 'Too tight for a stress-free 10-year hold';
+        verdictDesc.textContent =
+          'Between the loan, insurance, and fuel, this leaves too little breathing room for unexpected repairs, tires, or life expenses. Consider a lower price, a larger down payment, or a lower-cost vehicle.';
+      } else if (leftoverCash < 800 || carIncomePct > 20) {
+        verdictCard.className =
+          'rounded-2xl p-5 sm:p-6 shadow-md border transition-colors bg-amber-50 border-amber-300 text-amber-950';
+        verdictBadge.className =
+          'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-amber-200 text-amber-950';
+        verdictBadge.textContent = 'Tight Stretch';
+        verdictTitle.textContent = 'Doable, but watch your monthly cushion';
+        verdictDesc.textContent =
+          'You can cover all bills, though total car costs exceed 20% of take-home pay. Keep a separate savings buffer for tires, brakes, and repairs.';
+      } else {
+        verdictCard.className =
+          'rounded-2xl p-5 sm:p-6 shadow-md border transition-colors bg-emerald-50 border-emerald-300 text-emerald-950';
+        verdictBadge.className =
+          'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-emerald-200 text-emerald-950';
+        verdictBadge.textContent = 'Comfortable Fit';
+        verdictTitle.textContent = 'Strong cash flow for a 10-year ownership plan';
+        verdictDesc.textContent =
+          'Your all-in car cost stays under 20% of take-home pay with a healthy monthly buffer left over—giving you plenty of room for maintenance, repairs, and savings.';
+      }
+
+      // 5. 60-Month vs. 72-Month Comparison Table
+      const allIn60 = loan60 + monthlyOperating;
+      const allIn72 = loan72 + monthlyOperating;
+      const left60 = state.income - totalLiving - allIn60;
+      const left72 = state.income - totalLiving - allIn72;
+
+      const totalInterest60 = Math.max(0, loan60 * 60 - principal);
+      const totalInterest72 = Math.max(0, loan72 * 72 - principal);
+
+      // 10-Year Total Cost = Down Payment + Total Loan Payments + 120 months of operating costs
+      const tenYearOperating = monthlyOperating * 120;
+      const tenYear60 = state.down + loan60 * 60 + tenYearOperating;
+      const tenYear72 = state.down + loan72 * 72 + tenYearOperating;
+
+      document.getElementById('cmp-loan-60').textContent = fmtCurrency(loan60);
+      document.getElementById('cmp-loan-72').textContent = fmtCurrency(loan72);
+      document.getElementById('cmp-allin-60').textContent = fmtCurrency(allIn60);
+      document.getElementById('cmp-allin-72').textContent = fmtCurrency(allIn72);
+
+      const cmpLeft60El = document.getElementById('cmp-left-60');
+      cmpLeft60El.textContent = fmtCurrency(left60);
+      cmpLeft60El.className =
+        left60 >= 0
+          ? 'py-2.5 px-2 text-right font-bold text-emerald-700'
+          : 'py-2.5 px-2 text-right font-bold text-red-600';
+
+      const cmpLeft72El = document.getElementById('cmp-left-72');
+      cmpLeft72El.textContent = fmtCurrency(left72);
+      cmpLeft72El.className =
+        left72 >= 0
+          ? 'py-2.5 pl-2 text-right font-bold text-emerald-700'
+          : 'py-2.5 pl-2 text-right font-bold text-red-600';
+
+      document.getElementById('cmp-int-60').textContent = fmtCurrency(totalInterest60);
+      document.getElementById('cmp-int-72').textContent = fmtCurrency(totalInterest72);
+      document.getElementById('cmp-10yr-60').textContent = fmtCurrency(tenYear60);
+      document.getElementById('cmp-10yr-72').textContent = fmtCurrency(tenYear72);
+
+      const monthlyDiff = Math.abs(loan60 - loan72);
+      const interestDiff = Math.abs(totalInterest72 - totalInterest60);
+      document.getElementById('interest-diff-note').innerHTML =
+        `Choosing 72 months frees up <strong>${fmtCurrency(monthlyDiff)}/mo</strong> in cash flow while the loan is active, at a cost of <strong>${fmtCurrency(interestDiff)}</strong> more in total interest over the life of the loan.`;
+    }
+
+    function setupVinLookup() {
+      const input = document.getElementById('vin-input');
+      const button = document.getElementById('vin-button');
+      const result = document.getElementById('vin-result');
+
+      button.addEventListener('click', async () => {
+        const vin = input.value.trim();
+
+        if (vin.length !== 17) {
+          result.textContent = 'A VIN has to be 17 characters.';
+          return;
+        }
+
+        result.textContent = 'Looking up...';
+
+        try {
+          const response = await fetch(`/api/vin/${vin}`);
+          const data = await response.json();
+
+          if (!response.ok) {
+            result.textContent = data.error;
+            return;
+          }
+
+          const parts = [data.year, data.make, data.model, data.trim];
+          const name = parts.filter(Boolean).join(' ');
+          result.textContent = name;
+        } catch (err) {  
+          result.textContent = 'Something went wrong. Try again.';
+        }
+      });
+    }
+
+    // Initialize bindings on load
+    window.addEventListener('DOMContentLoaded', () => {
+      bindInputPair('income', 'income-num', 'income-range');
+      bindInputPair('rent', 'rent-num', 'rent-range');
+      bindInputPair('utilities', 'utilities-num', 'utilities-range');
+      bindInputPair('food', 'food-num', 'food-range');
+      bindInputPair('personal', 'personal-num', 'personal-range');
+      bindInputPair('debt', 'debt-num', 'debt-range');
+      bindInputPair('pets', 'pets-num', 'pets-range');
+
+      bindInputPair('otd', 'otd-num', 'otd-range');
+      bindInputPair('down', 'down-num', 'down-range');
+      bindInputPair('apr', 'apr-num', 'apr-range');
+      bindInputPair('insurance', 'insurance-num', 'insurance-range');
+      bindInputPair('miles', 'miles-num', 'miles-range');
+      bindInputPair('gas', 'gas-num', null);
+      bindInputPair('mpg', 'mpg-num', null);
+      bindInputPair('maint', 'maint-num', null);
+
+      setupVinLookup();
+      recalculate();
+    });
+  </script>
+</body>
+</html>
