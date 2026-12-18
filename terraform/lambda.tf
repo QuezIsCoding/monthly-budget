@@ -25,3 +25,16 @@ data "archive_file" "vin_decoder" {
   source_file = "${path.module}/../lambda/vin_decoder/lambda_function.py"
   output_path = "${path.module}/vin_decoder.zip"
 }
+
+resource "aws_lambda_function" "vin_decoder" {
+  function_name    = "vin-decoder-tf"
+  role             = aws_iam_role.vin_decoder.arn
+  runtime          = "python3.13"
+  architectures    = ["arm64"]
+  handler          = "lambda_function.lambda_handler"
+  timeout          = 15
+  filename         = data.archive_file.vin_decoder.output_path
+  source_code_hash = data.archive_file.vin_decoder.output_base64sha256
+
+  depends_on = [aws_iam_role_policy_attachment.vin_decoder_logs]
+}
