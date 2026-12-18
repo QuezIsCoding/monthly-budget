@@ -16,7 +16,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-        - name: Debug OIDC claims
+      - name: Debug OIDC claims
         run: |
           python3 - <<'EOF'
           import os, json, base64, urllib.request
