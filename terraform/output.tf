@@ -5,3 +5,15 @@ output "site_url" {
 output "api_url" {
   value = aws_apigatewayv2_stage.default.invoke_url
 }
+
+output "github_role_arn" {
+  value = aws_iam_role.github_deploy.arn
+}
+
+output "bucket_name" {
+  value = aws_s3_bucket.site.id
+}
+
+output "distribution_id" {
+  value = aws_cloudfront_distribution.site.id
+}
