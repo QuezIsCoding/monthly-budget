@@ -16,3 +16,14 @@ resource "aws_apigatewayv2_route" "vin" {
   route_key = "GET /api/vin/{vin}"
   target    = "integrations/${aws_apigatewayv2_integration.vin_decoder.id}"
 }
+
+resource "aws_apigatewayv2_stage" "default" {
+  api_id      = aws_apigatewayv2_api.main.id
+  name        = "$default"
+  auto_deploy = true
+
+  default_route_settings {
+    throttling_rate_limit  = 5
+    throttling_burst_limit = 10
+  }
+}
