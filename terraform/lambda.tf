@@ -38,3 +38,11 @@ resource "aws_lambda_function" "vin_decoder" {
 
   depends_on = [aws_iam_role_policy_attachment.vin_decoder_logs]
 }
+
+resource "aws_lambda_permission" "apigw_invoke" {
+  statement_id  = "AllowAPIGatewayInvoke"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.vin_decoder.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.main.execution_arn}/*/*"
+}
