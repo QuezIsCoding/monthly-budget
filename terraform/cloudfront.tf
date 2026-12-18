@@ -17,6 +17,10 @@ resource "aws_cloudfront_distribution" "site" {
     Name = "monthly-budget-oreo-tf"
 
   }
+
+  lifecycle {
+    ignore_changes = [web_acl_id, price_class]
+  }
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
     origin_id                = "s3-site"
