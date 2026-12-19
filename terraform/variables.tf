@@ -3,8 +3,8 @@ variable "bucket_name" {
   type        = string
 }
 
-variable "github_repo" {
-  description = "GitHub repo allowed to deploy, as owner/name"
+variable "github_repo_subject" {
+  description = "GitHub repo identity as it appears in the OIDC token subject (owner@id/repo@id)"
   type        = string
-  default     = "QuezIsCoding/monthly-budget"
+  default     = "QuezIsCoding@157976108/monthly-budget@1496843021"
 }
